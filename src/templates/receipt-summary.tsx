@@ -131,21 +131,21 @@ export function ReceiptSummary({
                                         <span style={{ textTransform: "uppercase" }}>
                                             {getEmoji(category)} {category.replace("_", " ")}:
                                         </span>
-                                        <span
-                                            style={{
-                                                display: "flex",
-                                                flexDirection: "column",
-                                                alignItems: "flex-end",
-                                            }}
-                                        >
-                                            <span style={{ fontWeight: "bold" }}>
-                                                ${(amount + (dividedTax[category] || 0)).toFixed(2)}
-                                            </span>
-                                            <span style={{ fontSize: "8px", color: "#333" }}>
-                                                ${amount.toFixed(2)} + $
-                                                {(dividedTax[category] || 0).toFixed(2)} tax
-                                            </span>
+                                        <span style={{ fontWeight: "bold" }}>
+                                            ${(amount + (dividedTax[category] || 0)).toFixed(2)}
                                         </span>
+                                    </Text>
+                                    <Text
+                                        style={{
+                                            textAlign: "right",
+                                            margin: "0",
+                                            fontSize: "8px",
+                                            color: "#333",
+                                            fontFamily: "Courier New, monospace",
+                                        }}
+                                    >
+                                        ${amount.toFixed(2)} + $
+                                        {(dividedTax[category] || 0).toFixed(2)} tax
                                     </Text>
                                 </Section>
                             );
