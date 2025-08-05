@@ -1,0 +1,2 @@
+- [ ] if there is not tax subtract the total from all the items + tax found. If it doesnt match lets assume the difference is tax
+- [ ] for amazon they put the quaity and the item price not the items together.
