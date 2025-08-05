@@ -1,1 +1,44 @@
-{}
+{
+    "receipt": {
+        "items": [
+            {
+                "name": "Clean Cotton- Fresh, Calming Cott…",
+                "price": 6.99,
+                "category": {
+                    "category": "shopping"
+                },
+                "reasoning": "Purchased from Amazon (sender: Amazon.com). This is a home fragrance wax melt (decor), which does not fall under groceries, pet supplies, or household essentials."
+            },
+            {
+                "name": "bubly Sparkling Water, Lime Yours…",
+                "price": 14.28,
+                "category": {
+                    "category": "groceries"
+                },
+                "reasoning": "Purchased from Amazon (sender: Amazon.com). This is a beverage, classifying it as a grocery item."
+            },
+            {
+                "name": "nawaza Ceramic Wax Warmer, Electric",
+                "price": 9.99,
+                "category": {
+                    "category": "shopping"
+                },
+                "reasoning": "Purchased from Amazon (sender: Amazon.com). A wax warmer is a home decor item, so it fits under general shopping rather than household essentials."
+            }
+        ]
+    },
+    "categoryTotals": {
+        "shopping": 16.98,
+        "groceries": 14.28
+    },
+    "dividedTax": {
+        "shopping": 0,
+        "groceries": 0
+    },
+    "transactionNumber": "114-4193714-2133048",
+    "vendor": "amazon",
+    "totalLineItems": 7,
+    "date": "08-04-2025",
+    "total": 42.43,
+    "tax": 0
+}

@@ -7,9 +7,23 @@ import {
     Section,
     Text,
 } from "@react-email/components";
-
 import type { z } from "zod";
-import type { shawsSchema } from "../types/index.js";
+import type { shawsSchema } from "../types/index";
+
+const getEmoji = (cat: string) => {
+    switch (cat) {
+        case "pet":
+            return "🐕";
+        case "groceries":
+            return "🛒";
+        case "household_essentials":
+            return "🏠";
+        case "shopping":
+            return "🛍️";
+        default:
+            return "📦";
+    }
+};
 
 interface ReceiptSummaryProps {
     receipt: z.infer<typeof shawsSchema>;
@@ -103,21 +117,6 @@ export function ReceiptSummary({
                         </Text>
 
                         {Object.entries(categoryTotals).map(([category, amount]) => {
-                            const getEmoji = (cat: string) => {
-                                switch (cat) {
-                                    case "pet":
-                                        return "🐕";
-                                    case "groceries":
-                                        return "🛒";
-                                    case "household_essentials":
-                                        return "🏠";
-                                    case "shopping":
-                                        return "🛍️";
-                                    default:
-                                        return "📦";
-                                }
-                            };
-
                             return (
                                 <Section key={category} style={{ margin: "5px 0" }}>
                                     <Text
@@ -132,12 +131,19 @@ export function ReceiptSummary({
                                         <span style={{ textTransform: "uppercase" }}>
                                             {getEmoji(category)} {category.replace("_", " ")}:
                                         </span>
-                                        <span style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+                                        <span
+                                            style={{
+                                                display: "flex",
+                                                flexDirection: "column",
+                                                alignItems: "flex-end",
+                                            }}
+                                        >
                                             <span style={{ fontWeight: "bold" }}>
                                                 ${(amount + (dividedTax[category] || 0)).toFixed(2)}
                                             </span>
                                             <span style={{ fontSize: "8px", color: "#333" }}>
-                                                ${amount.toFixed(2)} + ${(dividedTax[category] || 0).toFixed(2)} tax
+                                                ${amount.toFixed(2)} + $
+                                                {(dividedTax[category] || 0).toFixed(2)} tax
                                             </span>
                                         </span>
                                     </Text>
@@ -229,19 +235,6 @@ export function ReceiptSummary({
                         </Text>
 
                         {receipt.items.map((item, index) => {
-                            const getEmoji = (cat: string) => {
-                                switch (cat) {
-                                    case "pet":
-                                        return "🐕";
-                                    case "groceries":
-                                        return "🛒";
-                                    case "household_essentials":
-                                        return "🏠";
-                                    default:
-                                        return "📦";
-                                }
-                            };
-
                             return (
                                 <Section key={index} style={{ margin: "5px 0" }}>
                                     <Text
@@ -260,17 +253,6 @@ export function ReceiptSummary({
                                         <span style={{ marginLeft: "10px" }}>
                                             ${item.price.toFixed(2)}
                                         </span>
-                                    </Text>
-                                    <Text
-                                        style={{
-                                            margin: "1px 0",
-                                            fontSize: "9px",
-                                            color: "#666",
-                                            fontStyle: "italic",
-                                            fontFamily: "Courier New, monospace",
-                                        }}
-                                    >
-                                        ({item.category.category.replace("_", " ")})
                                     </Text>
                                     <Text
                                         style={{

@@ -7,6 +7,7 @@
   "scripts": {
     "build": "agentuity build",
     "dev": "agentuity dev",
+    "email:dev": "email dev",
     "format": "biome format --write .",
     "lint": "biome lint .",
     "prestart": "agentuity bundle",
@@ -22,6 +23,7 @@
   "private": true,
   "devDependencies": {
     "@biomejs/biome": "^2.1.3",
+    "@react-email/preview-server": "4.2.7",
     "@types/bun": "^1.2.19"
   },
   "peerDependencies": {
@@ -36,6 +38,7 @@
     "ai": "^5.0.1",
     "jsx-to-string": "^1.4.0",
     "react": "^19.1.1",
+    "react-dom": "^19.1.1",
     "react-email": "^4.2.7",
     "source-map-js": "^1.2.1",
     "zod": "^3"
