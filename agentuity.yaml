@@ -79,3 +79,5 @@ agents:
     name: ingress-agent
     # The description of the Agent which is editable
     description: He takes in the emails
+  - id: agent_40a0bb8379f2cd313b65fd139e0006f4
+    name: email-agent
