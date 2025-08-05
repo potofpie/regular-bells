@@ -109,6 +109,7 @@ Your project configuration is stored in `agentuity.yaml`. This file defines your
 
 This project requires the following environment variables:
 
+
 ```bash
 # Required for AI processing
 OPENAI_API_KEY=your_openai_api_key_here
